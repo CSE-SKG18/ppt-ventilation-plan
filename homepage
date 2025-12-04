@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CONFINED SPACE VENTILATION PLAN</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 30px;
+  }
+
+  h2 {
+    margin-bottom: 10px;
+  }
+
+  p {
+    margin-bottom: 25px;
+  }
+
+  .btn-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 450px;
+  }
+
+  a button {
+    width: 100%;
+    padding: 12px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border-radius: 4px;
+    border: 1px solid #333;
+    background: #f2f2f2;
+  }
+
+  a button:hover {
+    background: #e2e2e2;
+  }
+</style>
+
+</head>
+<body>
+
+<h2>CONFINED SPACE VENTILATION PLAN</h2>
+
+<p>Please choose and complete the ventilation form below:</p>
+
+<div class="btn-container">
+
+  <a href="1. Ventilation_Plan DOR Final.html">
+    <button>Ventilation Plan based on Degree of Release (DOR)</button>
+  </a>
+
+  <a href="2. Confined Space Ventilation Plan (Activity Producing FumeParticulate) Final.html">
+    <button>Alternative - Ventilation Plan (Activity Producing Fume/ Particulate)</button>
+  </a>
+
+  <a href="3. Confined Space Ventilation Plan (Activity Producing Chemical VaporGas) Final.html">
+    <button>Alternative - Ventilation Plan (Activity Producing Chemical Vapor/Gas)</button>
+  </a>
+
+</div>
+
+</body>
+</html>
