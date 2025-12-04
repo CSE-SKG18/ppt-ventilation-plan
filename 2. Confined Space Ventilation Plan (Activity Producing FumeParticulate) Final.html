@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Confined Space Ventilation Plan (Activity Producing Fume/Particulate)</title>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --border-color: #cbd5e1;
+      --green-bg: #dcfce7;
+      --red-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0.75rem;
+      background: #f7fafc;
+      color: #111827;
+      font-size: 0.8rem;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.2rem;
+      margin: 0 0 0.25rem;
+    }
+    h2 {
+      font-size: 0.95rem;
+      margin: 0.7rem 0 0.3rem;
+      color: #374151;
+    }
+    h3 {
+      font-size: 0.85rem;
+      margin: 0.6rem 0 0.2rem;
+      color: #4b5563;
+    }
+
+    .section {
+      background: #ffffff;
+      border-radius: 0.4rem;
+      padding: 0.6rem;
+      margin-bottom: 0.4rem;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.06);
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 0.7rem;
+    }
+    th, td {
+      border: 1px solid var(--border-color);
+      padding: 0.18rem 0.25rem;
+      vertical-align: middle;
+      white-space: nowrap;
+      text-align: center;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+    }
+    td input[type="text"] {
+      text-align: left;
+    }
+
+    input[type="number"], input[type="text"], textarea {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 3px;
+      padding: 0.12rem 0.2rem;
+      font-size: 0.72rem;
+      background: #ffffff;
+    }
+    input[type="number"] {
+      text-align: center;
+    }
+    input[readonly] {
+      background: #f9fafb;
+      color: #111827;
+    }
+    textarea {
+      min-height: 2.4rem;
+      resize: vertical;
+    }
+
+    .template-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 0.35rem;
+      margin-bottom: 0.12rem;
+    }
+
+    .inline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 0.3rem;
+    }
+
+    .field-pair {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      align-items: center;
+      gap: 0.2rem;
+      font-size: 0.75rem;
+      margin-bottom: 10px;  /* increased spacing */
+    }
+    .field-pair label {
+      white-space: normal;
+    }
+
+    .shape-switch {
+      display: flex;
+      gap: 1.0rem;
+      font-size: 0.75rem;
+      margin: 0.3rem 0 0.4rem;
+      flex-wrap: wrap;
+    }
+    .shape-switch label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      cursor: pointer;
+    }
+    .shape-section {
+      display: none;
+      margin-top: 0.15rem;
+    }
+    .shape-section.active {
+      display: block;
+    }
+
+    .small {
+      font-size: 0.7rem;
+      font-style: italic;
+      text-align: left;
+      margin-top: 0.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .top-note {
+      text-align: center;
+    }
+
+    .status-box {
+      padding: 0.12rem 0.25rem;
+      border-radius: 0.25rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      display: inline-block;
+      min-width: 130px;
+    }
+    .status-ok {
+      background: var(--green-bg);
+      border: 1px solid #22c55e;
+      color: #14532d;
+    }
+    .status-bad {
+      background: var(--red-bg);
+      border: 1px solid #ef4444;
+      color: #7f1d1d;
+    }
+
+    .signature-block { 
+      margin-bottom: 0.8rem; 
+    }
+    .signature-space {
+      height: 50px;
+      width: 100%;
+      display: block;
+    }
+
+    .actions { position: static; margin-top:0.5rem; display:flex; justify-content:flex-end; gap:0.4rem; }
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 0.28rem 0.8rem;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .btn-print {
+      background: #111827;
+      color: #f9fafb;
+    }
+    .btn-print:hover {
+      background: #020617;
+    }
+
+    /* Print settings: A4 + compressed layout */
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      .actions { display:none !important; }
+
+      html, body {
+        width: 210mm;
+        height: 297mm;
+      }
+      body {
+        margin: 0;
+        padding: 4mm;
+        background: #ffffff;
+        font-size: 0.7rem;
+      }
+      h1 { font-size: 1rem; }
+      h2 { font-size: 0.85rem; }
+      h3 { font-size: 0.8rem; }
+
+      .section {
+        box-shadow: none;
+        border-radius: 0;
+        margin-bottom: 0.25rem;
+        padding: 0.45rem;
+      }
+
+      .inline-grid { gap: 0.2rem; }
+      .field-pair {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      align-items: center;
+      gap: 0.2rem;
+      font-size: 0.75rem;
+      margin-bottom: 10px;  /* increased spacing */
+    }
+
+      table { font-size: 0.6rem; }
+      th, td { padding: 0.12rem 0.18rem; }
+
+      .signature-space { height: 40px !important; }
+      .signature-block { margin-bottom: 0.4rem; }
+
+      .actions { position: static; margin-top:0.5rem; display:flex; justify-content:flex-end; gap:0.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed print button at top-right -->
+  
+
+  <h1>Confined Space Ventilation Plan (Activity Producing Fume/Particulate)</h1>
+  <p class="small top-note"><em>Note: This type of ventilation can be applied when the required ACH determined by the release of contaminants of &gt;20 ACH is impossible or impractical to comply.</em></p>
+
+  <div class="section">
+    <div class="inline-grid">
+      <div>
+        <div class="template-label">Work Description</div>
+        <textarea id="workDesc"></textarea>
+      </div>
+      <div>
+        <div class="template-label">Area / Unit Location</div>
+        <textarea id="areaLocation"></textarea>
+      </div>
+      <div>
+        <div class="template-label">Equipment Name &amp; Number</div>
+        <textarea id="equipmentNameNo"></textarea>
+      </div>
+    </div>
+
+    <h3>Equipment Volume</h3>
+    <div class="shape-switch">
+      <label><input type="radio" name="shape" value="cuboid" checked> Cuboid (L × W × H)</label>
+      <label><input type="radio" name="shape" value="cylinder"> Cylinder (π × R² × H)</label>
+    </div>
+
+    <div id="cuboidSection" class="shape-section active">
+      <div class="inline-grid">
+        <div class="field-pair">
+          <label for="len">Length - L (m)</label>
+          <input type="number" id="len" step="0.01">
+        </div>
+        <div class="field-pair">
+          <label for="wid">Width - W (m)</label>
+          <input type="number" id="wid" step="0.01">
+        </div>
+        <div class="field-pair">
+          <label for="hCuboid">Height - H (m)</label>
+          <input type="number" id="hCuboid" step="0.01">
+        </div>
+      </div>
+    </div>
+
+    <div id="cylinderSection" class="shape-section">
+      <div class="inline-grid">
+        <div class="field-pair">
+          <label for="rad">Radius - R (m)</label>
+          <input type="number" id="rad" step="0.01">
+        </div>
+        <div class="field-pair">
+          <label for="hCyl">Height - H (m)</label>
+          <input type="number" id="hCyl" step="0.01">
+        </div>
+      </div>
+    </div>
+
+    <div class="inline-grid" style="margin-top:0.4rem;">
+      <div class="field-pair">
+        <label for="equipVolume">Volume - V (m³)</label>
+        <input type="text" id="equipVolume" readonly>
+      </div>
+    </div>
+
+    <p class="small">
+      Reference: Cylinder V = 3.14 × R² × H &nbsp;&nbsp; Cuboid V = L × W × H &nbsp;&nbsp; Conversion: 1 ft³/min = 1.7 m³/hr
+    </p>
+
+    <h3>Required Ventilation Rate</h3>
+    <div class="inline-grid">
+      <div class="field-pair">
+        <label for="ach">ACH (Air Changes per Hour)</label>
+        <input type="number" id="ach" value="10" step="1">
+      </div>
+      <div class="field-pair">
+        <label for="qVent">Required Ventilation Rate Q (m³/hr) [Q = V × ACH]</label>
+        <input type="text" id="qVent" readonly>
+      </div>
+    </div>
+
+    <p class="small">
+      In addition to the Q, tick the preferred method (LEV or GV) and complete the details:</p>
+
+    <div class="shape-switch">
+      <label><input type="radio" name="ventMethod" value="lev" checked> Local Exhaust Ventilation (LEV)</label>
+      <label><input type="radio" name="ventMethod" value="gv"> General Ventilation (GV)</label>
+    </div>
+
+    <div class="inline-grid">
+      <div id="levSection" style="display:block;">
+        <h3>Local Exhaust Ventilation – LEV (extraction)</h3>
+        <p class="small">
+          Each working point shall have specific extraction point with capacity of 600 m³/hr. The capture distance is ≤ 30 cm.
+        </p>
+        <div class="field-pair">
+          <label for="levPoints">Number of working point at one time</label>
+          <input type="number" id="levPoints" step="1">
+        </div>
+        <div class="field-pair">
+          <label for="extractorModel">Extractor model number</label>
+          <input type="text" id="extractorModel">
+        </div>
+        <div class="field-pair">
+          <label for="totalExtraction">Total Extraction Rate (m³/hr)</label>
+          <input type="number" id="totalExtraction" step="1">
+        </div>
+        <div class="field-pair">
+          <label for="capPerPoint"><strong>Capacity for each working point (m³/hr) [Total Extraction Rate / Number of Working Point]</strong></label>
+          <div style="display:flex;align-items:center;gap:0.3rem;">
+            <input type="text" id="capPerPoint" readonly>
+            <span id="capStatus" class="status-box"></span>
+          </div>
+        </div>
+        <p class="small">
+          Extraction capacity for each working point shall be higher than 600 m³/hr &amp; Overall blower ventilation rate shall be higher than ventilation rate (Q).
+        </p>
+      </div>
+
+      <div id="gvSection" style="display:none;">
+        <h3>General Ventilation – GV (supply)</h3>
+        <p class="small">
+          It shall be added to the Required Ventilation Rate (Q). At each working point, the general ventilation capacity is 1800 m³/hr.
+        </p>
+        <div class="field-pair">
+          <label for="gvPoints">Number of working point at one time</label>
+          <input type="number" id="gvPoints" step="1">
+        </div>
+        <div class="field-pair">
+          <label for="gvVent">Required General Ventilation (m³/hr) [No. of working points × 1800 m³/hr]</label>
+          <input type="text" id="gvVent" readonly>
+        </div>
+        <div class="field-pair">
+          <label for="totalReqVent">Total Required Ventilation Rate (m³/hr) [Required General Ventilation + Q]</label>
+          <input type="text" id="totalReqVent" readonly>
+        </div>
+        <p class="small">
+          Overall blower ventilation rate shall be higher than Total Required Ventilation Rate.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Blower Specifications</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Model No.</th>
+        <th>Blower Ventilation Rate (m³/hr)</th>
+        <th>Quantity</th>
+        <th>Total Blower Ventilation Rate (m³/hr)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><input type="text" id="blowerModel1"></td>
+        <td><input type="number" id="blowerRate1" step="1"></td>
+        <td><input type="number" id="blowerQty1" step="1"></td>
+        <td><input type="text" id="blowerTotal1" readonly></td>
+      </tr>
+      <tr>
+        <td><input type="text" id="blowerModel2"></td>
+        <td><input type="number" id="blowerRate2" step="1"></td>
+        <td><input type="number" id="blowerQty2" step="1"></td>
+        <td><input type="text" id="blowerTotal2" readonly></td>
+      </tr>
+      <tr>
+        <td><input type="text" id="blowerModel3"></td>
+        <td><input type="number" id="blowerRate3" step="1"></td>
+        <td><input type="number" id="blowerQty3" step="1"></td>
+        <td><input type="text" id="blowerTotal3" readonly></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="inline-grid" style="margin-top:0.4rem;">
+    <div class="field-pair">
+      <label for="overallBlower"><strong>Overall Blower Ventilation Rate (90% performance)</strong></label>
+      <input type="text" id="overallBlower" readonly>
+    </div>
+    <div class="field-pair">
+      <label>Status</label>
+      <span id="statusBox" class="status-box"></span>
+    </div>
+  </div>
+
+  <p class="small">
+    Document to be attached : equipment blower/extractor configuration, equipment engineering drawing, blower/extractor datasheet.
+  </p>
+
+  <h3>Signatures</h3>
+  <div class="inline-grid">
+    <div class="signature-block">
+      <div class="template-label">Prepared by </div>
+      <div class="signature-space"></div>
+      <input type="text" placeholder="Name">
+      <input type="text" placeholder="Position" style="margin-top:0.1rem;">
+      <input type="text" placeholder="Date" style="margin-top:0.1rem;">
+    </div>
+    <div class="signature-block">
+      <div class="template-label">Reviewed by </div>
+      <div class="signature-space"></div>
+      <input type="text" placeholder="Name">
+      <input type="text" placeholder="Position" style="margin-top:0.1rem;">
+      <input type="text" placeholder="Date" style="margin-top:0.1rem;">
+    </div>
+    <div class="signature-block">
+      <div class="template-label">Approved by </div>
+      <div class="signature-space"></div>
+      <input type="text" placeholder="Name">
+      <input type="text" placeholder="Position" style="margin-top:0.1rem;">
+      <input type="text" placeholder="Date" style="margin-top:0.1rem;">
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const cuboidSection = document.getElementById("cuboidSection");
+      const cylinderSection = document.getElementById("cylinderSection");
+      const levSection = document.getElementById("levSection");
+      const gvSection = document.getElementById("gvSection");
+      levSection.style.display = "block";
+      gvSection.style.display = "none";
+
+      const volumeField = document.getElementById("equipVolume");
+      const qVentField = document.getElementById("qVent");
+      const totalReqField = document.getElementById("totalReqVent");
+      const statusBox = document.getElementById("statusBox");
+      const overallBlowerField = document.getElementById("overallBlower");
+      const achInput = document.getElementById("ach");
+
+      // ACH fixed at 10 and read-only
+      if (achInput) {
+        achInput.value = 10;
+        achInput.readOnly = true;
+      }
+
+      function recalcVolume() {
+        const shape = document.querySelector('input[name="shape"]:checked').value;
+        let V = NaN;
+
+        if (shape === "cuboid") {
+          const L = parseFloat(document.getElementById("len").value);
+          const W = parseFloat(document.getElementById("wid").value);
+          const H = parseFloat(document.getElementById("hCuboid").value);
+          if (!isNaN(L) && !isNaN(W) && !isNaN(H)) {
+            V = L * W * H;
+          }
+        } else if (shape === "cylinder") {
+          const R = parseFloat(document.getElementById("rad").value);
+          const H = parseFloat(document.getElementById("hCyl").value);
+          if (!isNaN(R) && !isNaN(H)) {
+            V = 3.14 * R * R * H;
+          }
+        }
+
+        if (!isNaN(V)) {
+          volumeField.value = Number(V.toFixed(2)).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        } else {
+          volumeField.value = "";
+        }
+
+        recalcVentilation();
+      }
+
+      function recalcVentilation() {
+        const V = parseFloat((volumeField.value || "").toString().replace(/,/g, ""));
+        if (!isNaN(V)) {
+          const q = V * 10; // Volume × 10
+          qVentField.value = Number(q.toFixed(1)).toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+        } else {
+          qVentField.value = "";
+        }
+        recalcLEV_GV();
+      }
+
+      function recalcLEV_GV() {
+        const levPoints = parseFloat(document.getElementById("levPoints").value);
+        const totalExtraction = parseFloat(document.getElementById("totalExtraction").value);
+        const capPerPointField = document.getElementById("capPerPoint");
+        const capStatus = document.getElementById("capStatus");
+
+        // Capacity per working point and status
+        if (!isNaN(levPoints) && levPoints > 0 && !isNaN(totalExtraction)) {
+          const cap = totalExtraction / levPoints;
+          capPerPointField.value = Number(cap.toFixed(1)).toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+          if (cap >= 600) {
+            capStatus.textContent = "Sufficient extractor capacity";
+            capStatus.className = "status-box status-ok";
+          } else {
+            capStatus.textContent = "Insufficient extractor capacity";
+            capStatus.className = "status-box status-bad";
+          }
+        } else {
+          capPerPointField.value = "";
+          capStatus.textContent = "";
+          capStatus.className = "status-box";
+        }
+
+        // General ventilation and total required ventilation
+        const gvPoints = parseFloat(document.getElementById("gvPoints").value);
+        const gvVentField = document.getElementById("gvVent");
+        const qVent = parseFloat((qVentField.value || "").toString().replace(/,/g, ""));
+
+        let gvVent = NaN;
+        if (!isNaN(gvPoints)) {
+          gvVent = gvPoints * 1800;
+          gvVentField.value = Number(gvVent.toFixed(1)).toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+        } else {
+          gvVentField.value = "";
+        }
+
+        if (!isNaN(gvVent) && !isNaN(qVent)) {
+          const totalReq = gvVent + qVent;
+          totalReqField.value = Number(totalReq.toFixed(1)).toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+        } else {
+          totalReqField.value = "";
+        }
+
+        recalcStatus();
+      }
+
+      function recalcBlowers() {
+        function rowTotal(rateId, qtyId, outId) {
+          const rate = parseFloat(document.getElementById(rateId).value);
+          const qty = parseFloat(document.getElementById(qtyId).value);
+          const out = document.getElementById(outId);
+          let t = NaN;
+          if (!isNaN(rate) && !isNaN(qty)) {
+            t = rate * qty;
+            out.value = Number(t.toFixed(1)).toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+          } else {
+            out.value = "";
+          }
+          return isNaN(t) ? 0 : t;
+        }
+
+        const t1 = rowTotal("blowerRate1", "blowerQty1", "blowerTotal1");
+        const t2 = rowTotal("blowerRate2", "blowerQty2", "blowerTotal2");
+        const t3 = rowTotal("blowerRate3", "blowerQty3", "blowerTotal3");
+
+        const overall = t1 + t2 + t3;
+
+        if (overall > 0) {
+          const ov90 = overall * 0.9; // 90% performance
+          overallBlowerField.value = Number(ov90.toFixed(1)).toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+        } else {
+          overallBlowerField.value = "";
+        }
+
+        recalcStatus();
+      }
+
+      function recalcStatus() {
+        const overall = parseFloat((overallBlowerField.value || "").toString().replace(/,/g, ""));
+        const totalReq = parseFloat((totalReqField.value || "").toString().replace(/,/g, ""));
+        const qVent = parseFloat((qVentField.value || "").toString().replace(/,/g, ""));
+        const methodRadio = document.querySelector('input[name="ventMethod"]:checked');
+        const method = methodRadio ? methodRadio.value : "lev";
+
+        let target = NaN;
+        if (method === "lev") {
+          // LEV: compare blower capacity against Required Ventilation Rate Q only
+          target = qVent;
+        } else {
+          // GV: compare blower capacity against Total Required Ventilation Rate
+          target = totalReq;
+        }
+
+        if (!isNaN(overall) && !isNaN(target) && overall > 0 && target > 0) {
+          if (overall >= target) {
+            statusBox.textContent = "Sufficient blower capacity";
+            statusBox.className = "status-box status-ok";
+          } else {
+            statusBox.textContent = "Insufficient blower capacity";
+            statusBox.className = "status-box status-bad";
+          }
+        } else {
+          statusBox.textContent = "";
+          statusBox.className = "status-box";
+        }
+      }
+
+      // LEV / GV switch behaviour
+      document.querySelectorAll('input[name="ventMethod"]').forEach(function (radio) {
+        radio.addEventListener("change", function () {
+          const method = this.value;
+          if (method === "lev") {
+            levSection.style.display = "";
+            gvSection.style.display = "none";
+          } else {
+            levSection.style.display = "none";
+            gvSection.style.display = "";
+          }
+          recalcStatus();
+        });
+      });
+
+      // Shape switch behaviour
+      document.querySelectorAll('input[name="shape"]').forEach(function (radio) {
+        radio.addEventListener("change", function () {
+          const shape = this.value;
+          cuboidSection.classList.toggle("active", shape === "cuboid");
+          cylinderSection.classList.toggle("active", shape === "cylinder");
+
+          // Clear fields of the hidden shape
+          if (shape === "cuboid") {
+            document.getElementById("rad").value = "";
+            document.getElementById("hCyl").value = "";
+          } else if (shape === "cylinder") {
+            document.getElementById("len").value = "";
+            document.getElementById("wid").value = "";
+            document.getElementById("hCuboid").value = "";
+          }
+
+          recalcVolume();
+        });
+      });
+
+      // Inputs for volume
+      ["len", "wid", "hCuboid", "rad", "hCyl"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("input", recalcVolume);
+      });
+
+      // Inputs for LEV & GV
+      ["levPoints", "totalExtraction", "gvPoints"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("input", recalcLEV_GV);
+      });
+
+      // Inputs for blower rows
+      ["blowerRate1","blowerQty1","blowerRate2","blowerQty2","blowerRate3","blowerQty3"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("input", recalcBlowers);
+      });
+
+      // Initial calculation
+      recalcVolume();
+    });
+  </script>
+
+
+<div class="actions">
+  <button class="btn-print" onclick="window.print()">🖨 Print Ventilation Plan</button>
+</div>
+
+</body>
+</html>
